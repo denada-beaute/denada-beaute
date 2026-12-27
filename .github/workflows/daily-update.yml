@@ -44,5 +44,7 @@ jobs:
             echo "Aucune modification détectée."
           else
             git commit -m "chore: actualisation quotidienne prix et stocks"
-            git push
+            git push git pull --rebase
+git push
+
           fi

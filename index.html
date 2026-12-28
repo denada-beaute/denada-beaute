@@ -511,6 +511,10 @@ $('drawer').addEventListener('close',restoreHomeSEO);
 restoreHomeSEO();
 renderBrandOptions();renderBudgetButtons();render();updateWishlistCount();lucide.createIcons();
 if(initialId&&P.some(p=>p.id===initialId)){requestAnimationFrame(()=>open(initialId));}
+</script><script>
+const fixImg = {"prada-paradoxe-50":"https://sephora.fr","ysl-libre-50":"https://sephora.fr","lancome-lveb-50":"https://sephora.fr","kerastase-elixir-75":"https://sephora.eu","laneige-lip-mask-20":"https://sephora.fr","lrp-hyalu-b5-30":"https://boticinal.com","caudalie-vinoperfect-30":"https://redcare-pharmacie.fr"};
+setTimeout(()=>{document.querySelectorAll('#grid article').forEach(a=>{const btn=a.querySelector('[data-id]');if(btn&&fixImg[btn.dataset.id]){const sp=a.querySelector('span.relative');if(sp&&!sp.querySelector('img'))sp.insertAdjacentHTML('afterbegin',`<img src="${fixImg[btn.dataset.id]}" class="max-h-full max-w-full object-contain">`);}});},500);
 </script>
+
 </body>
 </html>

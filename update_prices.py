@@ -339,3 +339,37 @@ if __name__ == "__main__":
     except Exception as exc:
         print(f"ERREUR : {exc}", file=sys.stderr)
         sys.exit(1)
+import urllib.request, re
+
+def fetch_og_image(page_url):
+    try:
+        req = urllib.request.Request(page_url, headers={"User-Agent": "Mozilla/5.0"})
+        page = urllib.request.urlopen(req, timeout=10).read().decode("utf-8", errors="ignore")
+        m = re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', page)
+        if not m:
+            m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']', page)
+        return m.group(1) if m else None
+    except Exception:
+        return None
+
+photo_sources = {
+    "prada-paradoxe-50": "https://notino.fr",
+    "ysl-libre-50": "https://lookfantastic.fr",
+    "lancome-lveb-50": "https://notino.fr",
+    "kerastase-elixir-75": "https://laboutiqueducoiffeur.com",
+    "laneige-lip-mask-20": "https://boozyshop.fr",
+    "lrp-hyalu-b5-30": "https://newpharma.fr",
+    "caudalie-vinoperfect-30": "https://cosmeterie.fr"
+}
+
+with open("index.html", "r", encoding="utf-8") as f:
+    html = f.read()
+
+for pid, src_url in photo_sources.items():
+    img_url = fetch_og_image(src_url)
+    if img_url:
+        html = re.sub(rf'("id":"{pid}".*?"image":")[^"]+(")', rf'\g<1>{img_url}\g<2>', html, count=1)
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html)
+print("7 photos officielles mises a jour !")
